@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Lead_Admin_Email__c</fullName>
+    <description>Email address that receives notifications for unmatched leads that cannot be auto-routed. Used by the lead auto-routing system.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Email that receives alerts for leads that cannot be auto-assigned</inlineHelpText>
+    <label>Lead Admin Email</label>
+    <length>255</length>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

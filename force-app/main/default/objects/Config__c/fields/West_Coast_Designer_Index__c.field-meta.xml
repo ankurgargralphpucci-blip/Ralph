@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>West_Coast_Designer_Index__c</fullName>
+    <defaultValue>0</defaultValue>
+    <description>Round-robin counter for West Coast designer/architect lead assignments. Auto-incremented by the lead routing system.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Auto-incremented counter for designer lead round-robin rotation</inlineHelpText>
+    <label>West Coast Designer Index</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

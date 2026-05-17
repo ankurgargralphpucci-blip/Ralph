@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Read access to DW production fields on Opportunity. Edit on DW Factory Status is granted separately by DW_Factory_Status_Edit (studio team only). Apex (QuoteWebService) bypasses FLS.</description>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Opportunity.DW_Factory_Status__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Opportunity.DW_Production_Start_Date__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Opportunity.Has_DW_Piece__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>DW Factory Fields</label>
+</PermissionSet>

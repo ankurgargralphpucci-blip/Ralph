@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Award_Type__c</fullName>
+    <label>Award Type</label>
+    <required>true</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Ralphie Award</fullName>
+                <default>false</default>
+                <label>Ralphie Award</label>
+            </value>
+            <value>
+                <fullName>Lifetime Legend</fullName>
+                <default>false</default>
+                <label>Lifetime Legend</label>
+            </value>
+            <value>
+                <fullName>500k Club</fullName>
+                <default>false</default>
+                <label>500k Club</label>
+            </value>
+            <value>
+                <fullName>10-year Club</fullName>
+                <default>false</default>
+                <label>10-year Club</label>
+            </value>
+            <value>
+                <fullName>15-Year Club</fullName>
+                <default>false</default>
+                <label>15-Year Club</label>
+            </value>
+            <value>
+                <fullName>20-year Club</fullName>
+                <default>false</default>
+                <label>20-year Club</label>
+            </value>
+            <value>
+                <fullName>5-Year Club</fullName>
+                <default>false</default>
+                <label>5-Year Club</label>
+            </value>
+            <value>
+                <fullName>100K Club</fullName>
+                <default>false</default>
+                <label>100K Club</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

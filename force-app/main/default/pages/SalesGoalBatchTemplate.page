@@ -1,0 +1,28 @@
+<apex:page standardController="User" extensions="SalesGoalBatchTemplateController" docType="html-5.0" sidebar="false" standardstylesheets="false" renderAs="PDF">
+    <html >
+        <apex:form >
+            <div style="text-align: right;">
+                <apex:image id="theImage" value="{!$Resource.Logo}" width="275" height="55"/>
+            </div>
+            <br/><br/>
+            <div>
+                <span style="font-size: 16px;color:#244f7c;"><b>User Details</b></span><hr/>
+                <b>User Name</b>  :  {!goal.owner.FirstName} {!goal.owner.LastName} <br/>
+                <b>User Email</b> : {!goal.owner.Email}
+            </div>
+            <br/><br/>
+            
+            <div>
+                <span style="font-size: 16px;color:#244f7c;"><b>Set Goals</b></span><hr/> 
+                <b>Quarter 1</b> : {!goal.Q1_Goal__c} <br/>
+                <b>Quarter 2</b> : {!goal.Q2_Goal__c} <br/>
+                <b>Quarter 3</b> : {!goal.Q3_Goal__c} <br/>
+                <b>Quarter 4</b> : {!goal.Q4_Goal__c} <br/>
+                <b>Factory Sales</b> : {!goal.Factory_Sales__c} <br/>
+                <b>Go Big</b> : {!goal.Go_Big__c} <br/>
+                <b>Go Really Big</b> : {!goal.Go_Really_Big__c} <br/>
+                <b>New</b> : {!goal.New__c} <br/>
+            </div>
+        </apex:form>
+    </html>
+</apex:page>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Factory_Digest_Recipients__c</fullName>
+    <description>Semicolon-separated email addresses for the weekly factory order digest.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Email addresses to receive the weekly factory order digest (semicolon-separated)</inlineHelpText>
+    <label>Factory Digest Recipients</label>
+    <length>255</length>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,13 @@
+.custom-button {
+    background-color: #2ca01c; /* Green background */
+    color: white; /* White text */
+    font-size: 16px; /* Larger text */
+    padding: 10px 20px; /* Add some padding */
+    border: none; /* Remove border */
+    border-radius: 5px; /* Rounded corners */
+    cursor: pointer; /* Pointer on hover */
+}
+
+.custom-button:hover {
+    background-color: #228a17; /* Darker green on hover */
+}

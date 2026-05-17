@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>61.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <description>After-save flow on Quote. When Is_Rush_Order__c flips from FALSE to TRUE AND at least one PDF was already generated (Last_PDF_Generated_Date__c is not null), creates a high-priority Task on the Opportunity Owner prompting them to re-send an updated Sales Order PDF with Expedited Commission terms.</description>
+    <environments>Default</environments>
+    <interviewLabel>Quote Rush Midstream Notice {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Quote Rush Midstream Notice</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <description>Create a Task for the Opportunity Owner directing them to re-send the Sales Order PDF with updated Expedited Commission terms.</description>
+        <name>Create_Resend_Task</name>
+        <label>Create Re-send Task</label>
+        <locationX>176</locationX>
+        <locationY>179</locationY>
+        <inputAssignments>
+            <field>ActivityDate</field>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Description</field>
+            <value>
+                <stringValue>This Quote was flipped to an Expedited Commission AFTER a Sales Order or Proforma Invoice PDF had already been generated. The prior client-facing PDF reflects the earlier payment terms. Please re-generate and re-send the updated PDF so the client has the accurate Expedited Commission terms on record.</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>$Record.Opportunity.OwnerId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Priority</field>
+            <value>
+                <stringValue>High</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Not Started</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Subject</field>
+            <value>
+                <stringValue>Expedited Commission activated — re-send Sales Order PDF</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>WhatId</field>
+            <value>
+                <elementReference>$Record.OpportunityId</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Task</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Create_Resend_Task</targetReference>
+        </connector>
+        <filterFormula>AND(
+    ISCHANGED({!$Record.Is_Rush_Order__c}),
+    {!$Record.Is_Rush_Order__c},
+    NOT(ISBLANK({!$Record.Last_PDF_Generated_Date__c})),
+    NOT(ISBLANK({!$Record.OpportunityId}))
+)</filterFormula>
+        <object>Quote</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Draft</status>
+</Flow>

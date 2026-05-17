@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <alerts>
+        <fullName>Management_Email_Alert</fullName>
+        <description>Management Email Alert</description>
+        <protected>false</protected>
+        <recipients>
+            <recipient>michael@ralphpucci.com</recipient>
+            <type>user</type>
+        </recipients>
+        <recipients>
+            <recipient>nicole@ralphpucci.com</recipient>
+            <type>user</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>unfiled$public/ContactFollowUpSAMPLE</template>
+    </alerts>
+    <fieldUpdates>
+        <fullName>AVA_SFCLOUD__AvaTax_Update_Tax_Date</fullName>
+        <field>AVA_SFCLOUD__Tax_Date__c</field>
+        <formula>CreatedDate</formula>
+        <name>AvaTax - Update Tax Date</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <rules>
+        <fullName>AVA_SFCLOUD__AvaTax - Update Quote Tax Date</fullName>
+        <actions>
+            <name>AVA_SFCLOUD__AvaTax_Update_Tax_Date</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>true</active>
+        <formula>ISBLANK (CreatedDate) = False</formula>
+        <triggerType>onCreateOnly</triggerType>
+    </rules>
+    <rules>
+        <fullName>Large Quote</fullName>
+        <actions>
+            <name>Management_Email_Alert</name>
+            <type>Alert</type>
+        </actions>
+        <active>false</active>
+        <booleanFilter>1</booleanFilter>
+        <criteriaItems>
+            <field>Quote.TotalPrice</field>
+            <operation>greaterThan</operation>
+            <value>75000</value>
+        </criteriaItems>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+        <workflowTimeTriggers>
+            <timeLength>1</timeLength>
+            <workflowTimeTriggerUnit>Hours</workflowTimeTriggerUnit>
+        </workflowTimeTriggers>
+    </rules>
+    <rules>
+        <fullName>Large Quote Alert</fullName>
+        <active>false</active>
+        <criteriaItems>
+            <field>Quote.TotalPrice</field>
+            <operation>greaterThan</operation>
+            <value>75000</value>
+        </criteriaItems>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+</Workflow>

@@ -1,0 +1,405 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Vendor_Name__c</fullName>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <label>Vendor Name</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Abigail Simpson</fullName>
+                <default>false</default>
+                <label>Abigail Simpson</label>
+            </value>
+            <value>
+                <fullName>Abramczyk Studio</fullName>
+                <default>false</default>
+                <label>Abramczyk Studio</label>
+            </value>
+            <value>
+                <fullName>Alexandre Loge</fullName>
+                <default>false</default>
+                <label>Alexandre Loge</label>
+            </value>
+            <value>
+                <fullName>Alice Gavalet</fullName>
+                <default>false</default>
+                <label>Alice Gavalet</label>
+            </value>
+            <value>
+                <fullName>Andrew Kennedy</fullName>
+                <default>false</default>
+                <label>Andrew Kennedy</label>
+            </value>
+            <value>
+                <fullName>Anees Upholstery</fullName>
+                <default>false</default>
+                <label>Anees Upholstery</label>
+            </value>
+            <value>
+                <fullName>Antoine Bouillaut Bootz</fullName>
+                <default>false</default>
+                <label>Antoine Bouillaut Bootz</label>
+            </value>
+            <value>
+                <fullName>Astrom Inc.</fullName>
+                <default>false</default>
+                <label>Astrom Inc.</label>
+            </value>
+            <value>
+                <fullName>Audrey Werner</fullName>
+                <default>false</default>
+                <label>Audrey Werner</label>
+            </value>
+            <value>
+                <fullName>Aurora Lampworks, Inc.</fullName>
+                <default>false</default>
+                <label>Aurora Lampworks, Inc.</label>
+            </value>
+            <value>
+                <fullName>Bear Glass</fullName>
+                <default>false</default>
+                <label>Bear Glass</label>
+            </value>
+            <value>
+                <fullName>Broome Lampshades, Inc.</fullName>
+                <default>false</default>
+                <label>Broome Lampshades, Inc.</label>
+            </value>
+            <value>
+                <fullName>BTM</fullName>
+                <default>false</default>
+                <label>BTM</label>
+            </value>
+            <value>
+                <fullName>Capitol Glass &amp; Sash Co., INC.</fullName>
+                <default>false</default>
+                <label>Capitol Glass &amp; Sash Co., INC.</label>
+            </value>
+            <value>
+                <fullName>Carwan / Collectibles S.A.L.</fullName>
+                <default>false</default>
+                <label>Carwan / Collectibles S.A.L.</label>
+            </value>
+            <value>
+                <fullName>Cat Berro</fullName>
+                <default>false</default>
+                <label>Cat Berro</label>
+            </value>
+            <value>
+                <fullName>Chaudesaigues</fullName>
+                <default>false</default>
+                <label>Chaudesaigues</label>
+            </value>
+            <value>
+                <fullName>Chris Lehrecke</fullName>
+                <default>false</default>
+                <label>Chris Lehrecke</label>
+            </value>
+            <value>
+                <fullName>Chris Makos</fullName>
+                <default>false</default>
+                <label>Chris Makos</label>
+            </value>
+            <value>
+                <fullName>Christison Lewis Inc.</fullName>
+                <default>false</default>
+                <label>Christison Lewis Inc.</label>
+            </value>
+            <value>
+                <fullName>Dana Barnes Design</fullName>
+                <default>false</default>
+                <label>Dana Barnes Design</label>
+            </value>
+            <value>
+                <fullName>Dani Leather USA Inc</fullName>
+                <default>false</default>
+                <label>Dani Leather USA Inc</label>
+            </value>
+            <value>
+                <fullName>David Storey</fullName>
+                <default>false</default>
+                <label>David Storey</label>
+            </value>
+            <value>
+                <fullName>Dedar</fullName>
+                <default>false</default>
+                <label>Dedar</label>
+            </value>
+            <value>
+                <fullName>DeLany &amp; Long Ltd.</fullName>
+                <default>false</default>
+                <label>DeLany &amp; Long Ltd.</label>
+            </value>
+            <value>
+                <fullName>Diego Uchitel</fullName>
+                <default>false</default>
+                <label>Diego Uchitel</label>
+            </value>
+            <value>
+                <fullName>Dietmar Busse</fullName>
+                <default>false</default>
+                <label>Dietmar Busse</label>
+            </value>
+            <value>
+                <fullName>DYAD Inc.</fullName>
+                <default>false</default>
+                <label>DYAD Inc.</label>
+            </value>
+            <value>
+                <fullName>Edelman Leather</fullName>
+                <default>false</default>
+                <label>Edelman Leather</label>
+            </value>
+            <value>
+                <fullName>Elizabeth Garouste</fullName>
+                <default>false</default>
+                <label>Elizabeth Garouste</label>
+            </value>
+            <value>
+                <fullName>Eric Schmitt</fullName>
+                <default>false</default>
+                <label>Eric Schmitt</label>
+            </value>
+            <value>
+                <fullName>Everest Marble</fullName>
+                <default>false</default>
+                <label>Everest Marble</label>
+            </value>
+            <value>
+                <fullName>FODOR</fullName>
+                <default>false</default>
+                <label>FODOR</label>
+            </value>
+            <value>
+                <fullName>Fong Min Liao</fullName>
+                <default>false</default>
+                <label>Fong Min Liao</label>
+            </value>
+            <value>
+                <fullName>Fran Taubman</fullName>
+                <default>false</default>
+                <label>Fran Taubman</label>
+            </value>
+            <value>
+                <fullName>Gail LeBoff</fullName>
+                <default>false</default>
+                <label>Gail LeBoff</label>
+            </value>
+            <value>
+                <fullName>GALERIE MAEGHT</fullName>
+                <default>false</default>
+                <label>GALERIE MAEGHT</label>
+            </value>
+            <value>
+                <fullName>Golran</fullName>
+                <default>false</default>
+                <label>Golran</label>
+            </value>
+            <value>
+                <fullName>Harbuz Glass &amp; Mirror</fullName>
+                <default>false</default>
+                <label>Harbuz Glass &amp; Mirror</label>
+            </value>
+            <value>
+                <fullName>Herve Van Der Straeten</fullName>
+                <default>false</default>
+                <label>Herve Van Der Straeten</label>
+            </value>
+            <value>
+                <fullName>India Mahdavi</fullName>
+                <default>false</default>
+                <label>India Mahdavi</label>
+            </value>
+            <value>
+                <fullName>Jeff Quinn</fullName>
+                <default>false</default>
+                <label>Jeff Quinn</label>
+            </value>
+            <value>
+                <fullName>Jerome Abel Seguin</fullName>
+                <default>false</default>
+                <label>Jerome Abel Seguin</label>
+            </value>
+            <value>
+                <fullName>Jim Zivic Design</fullName>
+                <default>false</default>
+                <label>Jim Zivic Design</label>
+            </value>
+            <value>
+                <fullName>John T. Koga, LLC</fullName>
+                <default>false</default>
+                <label>John T. Koga, LLC</label>
+            </value>
+            <value>
+                <fullName>John Wigmore</fullName>
+                <default>false</default>
+                <label>John Wigmore</label>
+            </value>
+            <value>
+                <fullName>Kammetal Inc.</fullName>
+                <default>false</default>
+                <label>Kammetal Inc.</label>
+            </value>
+            <value>
+                <fullName>Kevin Walz</fullName>
+                <default>false</default>
+                <label>Kevin Walz</label>
+            </value>
+            <value>
+                <fullName>La Manufacture Cogolin</fullName>
+                <default>false</default>
+                <label>La Manufacture Cogolin</label>
+            </value>
+            <value>
+                <fullName>Lazuli Studios, Inc.</fullName>
+                <default>false</default>
+                <label>Lazuli Studios, Inc.</label>
+            </value>
+            <value>
+                <fullName>Manuel Geerinck</fullName>
+                <default>false</default>
+                <label>Manuel Geerinck</label>
+            </value>
+            <value>
+                <fullName>Marjorie Salvaterra Photography</fullName>
+                <default>false</default>
+                <label>Marjorie Salvaterra Photography</label>
+            </value>
+            <value>
+                <fullName>Masters Interiors</fullName>
+                <default>false</default>
+                <label>Masters Interiors</label>
+            </value>
+            <value>
+                <fullName>Micucci</fullName>
+                <default>false</default>
+                <label>Micucci</label>
+            </value>
+            <value>
+                <fullName>Milgo/Bufkin</fullName>
+                <default>false</default>
+                <label>Milgo/Bufkin</label>
+            </value>
+            <value>
+                <fullName>Muquet</fullName>
+                <default>false</default>
+                <label>Muquet</label>
+            </value>
+            <value>
+                <fullName>Nicholas Grassi</fullName>
+                <default>false</default>
+                <label>Nicholas Grassi</label>
+            </value>
+            <value>
+                <fullName>Nina Seirafi</fullName>
+                <default>false</default>
+                <label>Nina Seirafi</label>
+            </value>
+            <value>
+                <fullName>Omar Chavez Santiago</fullName>
+                <default>false</default>
+                <label>Omar Chavez Santiago</label>
+            </value>
+            <value>
+                <fullName>Paul Mathieu</fullName>
+                <default>false</default>
+                <label>Paul Mathieu</label>
+            </value>
+            <value>
+                <fullName>Paul Solberg</fullName>
+                <default>false</default>
+                <label>Paul Solberg</label>
+            </value>
+            <value>
+                <fullName>Philippe Anthonioz</fullName>
+                <default>false</default>
+                <label>Philippe Anthonioz</label>
+            </value>
+            <value>
+                <fullName>Pierre Frey</fullName>
+                <default>false</default>
+                <label>Pierre Frey</label>
+            </value>
+            <value>
+                <fullName>Poesis</fullName>
+                <default>false</default>
+                <label>Poesis</label>
+            </value>
+            <value>
+                <fullName>Rebecca E. Moses</fullName>
+                <default>false</default>
+                <label>Rebecca E. Moses</label>
+            </value>
+            <value>
+                <fullName>Richard Meier Light</fullName>
+                <default>false</default>
+                <label>Richard Meier Light</label>
+            </value>
+            <value>
+                <fullName>Rogers &amp; Goffigon Ltd.</fullName>
+                <default>false</default>
+                <label>Rogers &amp; Goffigon Ltd.</label>
+            </value>
+            <value>
+                <fullName>Ruben Toledo</fullName>
+                <default>false</default>
+                <label>Ruben Toledo</label>
+            </value>
+            <value>
+                <fullName>SANTIAGO SALGADO INC.</fullName>
+                <default>false</default>
+                <label>SANTIAGO SALGADO INC.</label>
+            </value>
+            <value>
+                <fullName>Sebastien Leon</fullName>
+                <default>false</default>
+                <label>Sebastien Leon</label>
+            </value>
+            <value>
+                <fullName>Sequoia</fullName>
+                <default>false</default>
+                <label>Sequoia</label>
+            </value>
+            <value>
+                <fullName>Spencer Fung</fullName>
+                <default>false</default>
+                <label>Spencer Fung</label>
+            </value>
+            <value>
+                <fullName>Stefan Bishop</fullName>
+                <default>false</default>
+                <label>Stefan Bishop</label>
+            </value>
+            <value>
+                <fullName>Veronese S.A.</fullName>
+                <default>false</default>
+                <label>Veronese S.A.</label>
+            </value>
+            <value>
+                <fullName>Vladimir Kagan Design Group, Inc.</fullName>
+                <default>false</default>
+                <label>Vladimir Kagan Design Group, Inc.</label>
+            </value>
+            <value>
+                <fullName>Xavier Lust</fullName>
+                <default>false</default>
+                <label>Xavier Lust</label>
+            </value>
+            <value>
+                <fullName>Wigmore Lighting Designs</fullName>
+                <default>false</default>
+                <label>Wigmore Lighting Designs</label>
+            </value>
+            <value>
+                <fullName>Cal Telephone</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Cal Telephone</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

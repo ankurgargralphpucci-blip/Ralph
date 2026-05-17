@@ -1,0 +1,26 @@
+<apex:page showHeader="false" standardStylesheets="false" extensions="QBQuoteSyncVF" standardController="Quote" lightningStylesheets="true">
+    <apex:form >
+        <apex:slds />
+        <apex:pageMessages />
+        
+        <apex:outputPanel rendered="{!!disableButton}"> 
+
+            <div class="slds-align_absolute-center" style="margin-top: 20px;">
+                <apex:commandButton action="{!init}" 
+                                    value="Sync Record" 
+                                    title="Sync Record" 
+                                    styleClass="slds-button slds-button_brand" />
+                
+                <apex:commandButton action="{!getPayment}" 
+                                    value="Get Payment Details" 
+                                    title="Get Payment Details" 
+                                    styleClass="slds-button slds-button_brand" />
+                
+                <apex:commandButton action="{!goBack}" 
+                                    value="Go Back" 
+                                    title="Go Back" 
+                                    styleClass="slds-button slds-button_neutral" />
+            </div>
+        </apex:outputPanel>
+    </apex:form>
+</apex:page>

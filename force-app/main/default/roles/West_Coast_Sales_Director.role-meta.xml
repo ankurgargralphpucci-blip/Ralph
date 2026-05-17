@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Role xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseAccessLevel>None</caseAccessLevel>
+    <contactAccessLevel>None</contactAccessLevel>
+    <description>SeniorWest Coast Sales Director NY Sales Associate</description>
+    <mayForecastManagerShare>false</mayForecastManagerShare>
+    <name>West Coast Sales Director</name>
+    <opportunityAccessLevel>None</opportunityAccessLevel>
+    <parentRole>Vice_President</parentRole>
+</Role>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Edit access on Opportunity.DW_Factory_Status__c. Assigned only to studio team (Michael, Ryan, Alex) authorized to override production stages from Salesforce. Sheet pushes via Apex.</description>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>Opportunity.DW_Factory_Status__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>DW Factory Status Edit</label>
+</PermissionSet>

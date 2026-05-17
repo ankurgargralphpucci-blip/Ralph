@@ -1,0 +1,32 @@
+<apex:page controller="QBOAuthCallbackController" action="{!init}" showHeader="false" sidebar="false" standardStylesheets="true">
+    <apex:form >
+        <style>
+            .message-panel {
+            text-align: center;
+            margin-top: 50px;
+            font-size: 18px;
+            }
+            .success-text {
+            color: green;
+            font-weight: bold;
+            }
+            .error-text {
+            color: red;
+            font-weight: bold;
+            }
+            .button-container {
+            text-align: center;
+            margin-top: 20px;
+            }
+        </style>
+        <apex:slds />
+        <apex:outputPanel layout="block" styleClass="message-panel">
+            <apex:outputText value="{!message}" />
+        </apex:outputPanel>
+        
+        <div class="button-container">
+            <apex:commandButton value="Return to Home Page" 
+                                action="{!redirectToHomePage}" 
+                                styleClass="slds-button slds-button_brand slds-button_destructive" />        </div>
+    </apex:form>
+</apex:page>

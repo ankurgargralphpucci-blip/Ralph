@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Disable_Shipping_Reminders__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>When checked, the daily shipping address reminder emails will not be sent.</description>
+    <inlineHelpText>Check to disable shipping address reminder emails</inlineHelpText>
+    <label>Disable Shipping Reminders</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

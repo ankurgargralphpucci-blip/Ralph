@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ContentAsset xmlns="http://soap.sforce.com/2006/04/metadata">
+    <isVisibleByExternalUsers>false</isVisibleByExternalUsers>
+    <language>en_US</language>
+    <masterLabel>ralph_pucci_logo_1200x240png</masterLabel>
+    <versions>
+        <version>
+            <number>2</number>
+            <pathOnClient>Ralph Pucci Logo (2).png</pathOnClient>
+        </version>
+    </versions>
+</ContentAsset>

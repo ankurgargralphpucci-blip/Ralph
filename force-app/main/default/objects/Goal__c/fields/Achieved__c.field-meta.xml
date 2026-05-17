@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Achieved__c</fullName>
+    <externalId>false</externalId>
+    <formula>&quot;Q1 Achieved: &quot; &amp; 
+IF(
+    Q1_Goal__c &gt; 0, 
+    TEXT(ROUND((Q1_Achieved__c / Q1_Goal__c) * 100, 2)) &amp; &quot;%&quot;, 
+    &quot;N/A&quot;
+) &amp; 
+&quot; | &quot; &amp; 
+&quot;Q2 Achieved: &quot; &amp; 
+IF(
+    Q2_Goal__c &gt; 0, 
+    TEXT(ROUND((Q2_Achieved__c / Q2_Goal__c) * 100, 2)) &amp; &quot;%&quot;, 
+    &quot;N/A&quot;
+) &amp; 
+&quot; | &quot; &amp; 
+&quot;Q3 Achieved: &quot; &amp; 
+IF(
+    Q3_Goal__c &gt; 0, 
+    TEXT(ROUND((Q3_Achieved__c / Q3_Goal__c) * 100, 2)) &amp; &quot;%&quot;, 
+    &quot;N/A&quot;
+) &amp; 
+&quot; | &quot; &amp; 
+&quot;Q4 Achieved: &quot; &amp; 
+IF(
+    Q4_Goal__c &gt; 0, 
+    TEXT(ROUND((Q4_Achieved__c / Q4_Goal__c) * 100, 2)) &amp; &quot;%&quot;, 
+    &quot;N/A&quot;
+) &amp; 
+&quot; | &quot; &amp; 
+&quot;Total Percentage: &quot; &amp; 
+IF(
+    Goal_Total__c &gt; 0, 
+    TEXT(ROUND((Total_Achieved__c / Goal_Total__c) * 100, 2)) &amp; &quot;%&quot;, 
+    &quot;N/A&quot;
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>% Achieved</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

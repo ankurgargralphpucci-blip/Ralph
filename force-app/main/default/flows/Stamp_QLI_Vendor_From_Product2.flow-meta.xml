@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>61.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <description>Copy the QB Vendor value from the related Product2 onto this QuoteLineItem so the downstream PO sync trigger can route correctly. Without this stamp, SOQL filters on QuoteLineItem.QB_Vendor__c silently drop the line because SOQL `!= &apos;x&apos;` does not match NULL.</description>
+        <name>Copy_Vendor_From_Product2</name>
+        <label>Copy Vendor From Product2</label>
+        <locationX>176</locationX>
+        <locationY>287</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.QB_Vendor__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Product2.QB_Vendor__c</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <description>Before-save flow on QuoteLineItem Insert. When the line is created with QB_Vendor__c blank and the related Product2 has QB_Vendor__c set, copy the Product2 value onto the line. This guarantees the PO sync trigger&apos;s SOQL filter (`WHERE QB_Vendor__c != &apos;Ralph Pucci Factory&apos;`) returns the line instead of silently dropping it due to SOQL NULL semantics. Reps can still override the line value manually before insert if needed. Investigation: ~95 historical Closed/Won QLIs were silently dropped by this gap over last 180 days.</description>
+    <environments>Default</environments>
+    <interviewLabel>Stamp QLI Vendor From Product2 {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Stamp QLI Vendor From Product2</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Copy_Vendor_From_Product2</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>QB_Vendor__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Product2Id</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <object>QuoteLineItem</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

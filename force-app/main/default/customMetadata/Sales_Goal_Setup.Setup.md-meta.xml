@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Setup</label>
+    <protected>false</protected>
+    <values>
+        <field>Sales_Users__c</field>
+        <value xsi:type="xsd:string">0051N000005kX3Y,0051N000006Kslb,0053m00000BIDRq,0051N000006Kslf,0051N000006Ksle,0053m00000BkmLU,0051N000006Ksld,0051N0000096gFo,0053m00000CsIViAAN,0053m00000Cx4Mm</value>
+    </values>
+</CustomMetadata>

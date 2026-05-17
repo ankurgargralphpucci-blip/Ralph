@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>49.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>myUniquelyDummyAssignment</name>
+        <label>myUniquelyDummyAssignment</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>myUniquelyDummyVariable</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>fakeVal</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <description>Changes the quote Status when an opportunity is won</description>
+    <interviewLabel>Won_Opportunity_Change_Quote_Status-1_InterviewLabel</interviewLabel>
+    <label>Won Opportunity Change Quote Status</label>
+    <processType>Workflow</processType>
+    <startElementReference>myUniquelyDummyAssignment</startElementReference>
+    <status>InvalidDraft</status>
+    <variables>
+        <name>myUniquelyDummyVariable</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

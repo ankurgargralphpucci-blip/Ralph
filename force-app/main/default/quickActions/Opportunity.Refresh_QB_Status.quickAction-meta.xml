@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Pulls the latest QuickBooks invoice balance for this Opportunity&apos;s synced quote. Reuses the same code path as the nightly QB sync — runs on demand for same-day visibility.</description>
+    <flowDefinition>Refresh_QB_Status</flowDefinition>
+    <label>Refresh QB Status</label>
+    <optionsCreateFeedItem>false</optionsCreateFeedItem>
+    <type>Flow</type>
+</QuickAction>

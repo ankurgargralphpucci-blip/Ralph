@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathAssistant xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <entityName>Opportunity</entityName>
+    <fieldName>StageName</fieldName>
+    <masterLabel>Opportunity Sales Stages</masterLabel>
+    <pathAssistantSteps>
+        <info>&lt;p&gt;Great sale! Trigger confetti to celebrate. Make sure to get these pieces into production &lt;/p&gt;</info>
+        <picklistValueName>Closed/ Won (Deposit Received)</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>StageName</fieldNames>
+        <info>&lt;p&gt;Update stage to formal quote and follow up when we have formal quotes &lt;/p&gt;</info>
+        <picklistValueName>Formal Quote</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <info>&lt;p&gt;Almost there - time to receive the deposit &lt;/p&gt;</info>
+        <picklistValueName>Verbal Commitment</picklistValueName>
+    </pathAssistantSteps>
+    <recordTypeName>__MASTER__</recordTypeName>
+</PathAssistant>

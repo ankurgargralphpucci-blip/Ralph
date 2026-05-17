@@ -1,0 +1,468 @@
+<apex:page controller="QuotePDFController" action="{!init}" renderAs="pdf"
+           applyBodyTag="false" applyHtmlTag="false"
+           showHeader="false" sidebar="false"
+           standardStylesheets="false"
+           title="{!quote.Name} - Ralph Pucci {!documentTitle}">
+<html>
+<head>
+<style type="text/css">
+    @page {
+        size: letter;
+        margin: 0.45in 0.65in 0.9in 0.65in;
+
+        @bottom-center {
+            content: element(footer);
+        }
+    }
+
+    body {
+        font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        font-size: 10pt;
+        color: #222;
+        line-height: 1.4;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* ── Running footer (appears on every page) ── */
+    #page-footer {
+        position: running(footer);
+        text-align: center;
+        font-size: 7.5pt;
+        color: #444;
+        padding-top: 12px;
+        border-top: 1px solid #ccc;
+    }
+    #page-footer .city-label {
+        font-weight: bold;
+    }
+
+    /* ── Header ── */
+    .header {
+        width: 100%;
+        margin-bottom: 14px;
+    }
+    .header-balance {
+        width: 150px;
+    }
+    .header-logo-cell {
+        text-align: center;
+        padding-bottom: 4px;
+    }
+    .header-logo {
+        width: 320px;
+        height: auto;
+    }
+    .header-right {
+        text-align: right;
+        vertical-align: top;
+        width: 150px;
+        padding-top: 0;
+        overflow: hidden;
+    }
+    .quote-number {
+        font-size: 8.5pt;
+        font-weight: bold;
+        color: #444;
+    }
+    .doc-type {
+        font-size: 7.5pt;
+        color: #666;
+    }
+
+    /* ── Info block ── */
+    .info-block {
+        width: 100%;
+        border: 1px solid #333;
+        border-collapse: collapse;
+        margin-bottom: 12px;
+    }
+    .info-block td {
+        padding: 3px 8px;
+        vertical-align: top;
+        font-size: 9pt;
+    }
+    .info-block .label {
+        font-weight: bold;
+        white-space: nowrap;
+    }
+    .info-block .divider {
+        border-right: 1px solid #333;
+    }
+    .address-block {
+        white-space: pre-line;
+        line-height: 1.35;
+    }
+    .preserve-breaks {
+        white-space: pre-line;
+    }
+
+    /* ── Line items table ── */
+    .line-items {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 0;
+    }
+    .line-items th {
+        background: #fff;
+        border-top: 1px solid #333;
+        border-bottom: 1px solid #333;
+        padding: 5px 6px;
+        text-align: left;
+        font-size: 9pt;
+        font-weight: bold;
+    }
+    .line-items th.right {
+        text-align: right;
+    }
+    .line-items th.center {
+        text-align: center;
+    }
+    .line-items td {
+        padding: 14px 6px;
+        vertical-align: top;
+        font-size: 9pt;
+    }
+    .line-items tr {
+        page-break-inside: avoid;
+    }
+    .line-items td.right {
+        text-align: right;
+        vertical-align: middle;
+    }
+    .line-items td.center {
+        text-align: center;
+        vertical-align: middle;
+    }
+    .line-items td.designer-cell {
+        vertical-align: middle;
+    }
+    .line-items td.product-cell {
+        text-align: center;
+        vertical-align: middle;
+    }
+    .product-image {
+        max-width: 110px;
+        max-height: 90px;
+    }
+    .product-name-custom {
+        font-size: 9pt;
+        font-weight: bold;
+        color: #222;
+        text-align: center;
+    }
+    .line-items td.description-cell {
+        text-align: center;
+        vertical-align: middle;
+    }
+    .description-title {
+        font-weight: bold;
+        font-size: 9pt;
+        text-align: center;
+    }
+    .description-body {
+        font-size: 8.5pt;
+        color: #333;
+        text-align: center;
+    }
+
+    /* ── Totals ── */
+    .totals-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+    .totals-table td {
+        padding: 5px 6px;
+        font-size: 9pt;
+    }
+    .totals-label {
+        text-align: right;
+        font-weight: bold;
+        width: 85%;
+    }
+    .totals-value {
+        text-align: right;
+        width: 15%;
+    }
+    .grand-total .totals-label,
+    .grand-total .totals-value {
+        border-top: 1px solid #333;
+        padding-top: 8px;
+        font-size: 10pt;
+    }
+
+    /* ── Signature (flows after totals, no forced page break) ── */
+    .signature-section {
+        margin-top: 60px;
+        text-align: right;
+    }
+    .signature-line {
+        border-top: 1px solid #333;
+        display: inline-block;
+        width: 300px;
+        padding-top: 6px;
+        font-size: 9pt;
+    }
+
+    /* ── Page break for Terms pages ── */
+    .page-break {
+        page-break-before: always;
+    }
+
+    /* ── Terms and Conditions ── */
+    .terms h3 {
+        font-size: 9pt;
+        font-weight: bold;
+        margin: 14px 0 4px 0;
+        text-transform: uppercase;
+    }
+    .terms p {
+        font-size: 8pt;
+        margin: 0 0 8px 0;
+        line-height: 1.4;
+        color: #222;
+    }
+</style>
+</head>
+<body>
+
+<!-- ════════ RUNNING FOOTER (repeats every page) ════════ -->
+<div id="page-footer">
+    <span class="city-label">New York</span> 44 w. 18th street, ny, ny 10011, 212.633.0452 &#160;&#160;&#160;
+    <span class="city-label">Miami</span> 550 nw. 28th street, miami, fl 33127, 305.438.3771<br/>
+    <span class="city-label">Los Angeles</span> 1025 n. mccadden place, los angeles, ca 90038, 310.360.9707 &#160;&#160;&#160;
+    <span class="city-label">London</span> london@ralphpucci.com
+</div>
+
+<!-- ════════ PAGE 1: QUOTE ════════ -->
+
+<!-- Header -->
+<table class="header" cellpadding="0" cellspacing="0">
+    <tr>
+        <td class="header-balance"></td>
+        <td class="header-logo-cell">
+            <apex:image url="{!URLFOR($Resource.RalphPucciLogo)}" styleClass="header-logo"/>
+        </td>
+        <td class="header-right">
+            <div class="quote-number">{!quote.Name}</div>
+            <div class="doc-type">{!documentTitle}</div>
+        </td>
+    </tr>
+</table>
+
+<!-- Info Block -->
+<table class="info-block">
+    <tr>
+        <td class="divider" style="width:50%;">
+            <span class="label">Account Name:</span> {!quote.Account.Name}
+        </td>
+        <td>
+            <span class="label">Sales Rep:</span> {!salesRepDisplay}
+        </td>
+    </tr>
+    <tr>
+        <td class="divider">
+            <span class="label">Contact Name:</span> {!contactDisplay}
+        </td>
+        <td>
+            <span class="label">Quote Date:</span> {!quoteDateFormatted}
+        </td>
+    </tr>
+    <tr>
+        <td class="divider" style="padding-bottom: 4px;">
+            <div class="label">Bill To:</div>
+            <div class="address-block">{!billToDisplay}</div>
+        </td>
+        <td style="padding-bottom: 4px;">
+            <div class="label">Ship To:</div>
+            <div class="address-block">{!shipToDisplay}</div>
+            <apex:outputPanel rendered="{!NOT(ISBLANK(quote.ShippingName))}">
+                <div style="margin-top: 4px;"><span class="label">Attention:</span></div>
+            </apex:outputPanel>
+        </td>
+    </tr>
+    <tr>
+        <td class="divider">
+            <apex:outputPanel rendered="{!NOT(ISBLANK(quote.Description))}">
+                <div class="preserve-breaks"><span class="label">Comments:</span> <apex:outputText value="{!quote.Description}"/></div>
+            </apex:outputPanel>
+        </td>
+        <td rowspan="2" style="vertical-align: top;">
+            <div style="margin-bottom: 6px;">
+                <span class="label">Payment Terms:</span> {!paymentTermsDisplay}
+            </div>
+            <div class="label">Make Payment To:</div>
+            <div class="address-block">{!galleryInfo.payeeName}
+{!galleryInfo.address}</div>
+        </td>
+    </tr>
+    <tr>
+        <td class="divider">
+            <div class="preserve-breaks"><span class="label">Sidemark | Client PO:</span><apex:outputText value=" {!quote.Sidemark__c}" rendered="{!NOT(ISBLANK(quote.Sidemark__c))}"/></div>
+        </td>
+    </tr>
+</table>
+
+<!-- Line Items -->
+<table class="line-items">
+    <thead>
+        <tr>
+            <th style="width:11%;">Designer</th>
+            <th class="center" style="width:19%;">Product</th>
+            <th class="center" style="width:37%;">Description</th>
+            <th class="right" style="width:12%;">Sales Price</th>
+            <th class="center" style="width:6%;">Qty</th>
+            <th class="right" style="width:12%;">Total</th>
+        </tr>
+    </thead>
+    <tbody>
+        <apex:repeat value="{!lineItems}" var="item">
+            <tr>
+                <td class="designer-cell">{!item.Designer__c}</td>
+                <td class="product-cell">
+                    <apex:image url="{!productImageUrls[item.Product2Id]}"
+                                width="115"
+                                rendered="{!LEN(productImageUrls[item.Product2Id]) > 0}"/>
+                    <apex:outputPanel rendered="{!LEN(productImageUrls[item.Product2Id]) == 0}">
+                        <div class="product-name-custom">{!item.Product2.Name}</div>
+                    </apex:outputPanel>
+                </td>
+                <td class="description-cell">
+                    <div class="description-title">{!item.Description_Title_Formula__c}</div>
+                    <div class="description-body">
+                        <apex:outputPanel rendered="{!NOT(ISBLANK(item.UL_For_Product__c))}">
+                            UL Listing for&#160;<apex:outputText value="{!item.UL_For_Product__r.Name}"/><br/>
+                        </apex:outputPanel>
+                        <apex:outputText value="{!item.Description_Data_Formula__c}"
+                                         rendered="{!NOT(ISBLANK(item.Description_Data_Formula__c))}"/>
+                        <apex:outputPanel rendered="{!NOT(ISBLANK(item.Description_Dimension_Formula__c))}">
+                            <br/><apex:outputText value="{!item.Description_Dimension_Formula__c}"/>
+                        </apex:outputPanel>
+                        <apex:outputPanel rendered="{!NOT(ISBLANK(item.Finishes_Text__c))}">
+                            <br/><apex:outputText value="{!item.Finishes_Text__c}"/>
+                        </apex:outputPanel>
+                        <apex:outputPanel rendered="{!NOT(ISBLANK(item.COM__c))}">
+                            <br/>COM:&#160;<apex:outputText value="{!item.COM__c}"/>
+                        </apex:outputPanel>
+                        <apex:outputPanel rendered="{!NOT(ISBLANK(item.Overall_Drop__c))}">
+                            <br/>Overall Drop:&#160;<apex:outputText value="{!item.Overall_Drop__c}"/>
+                        </apex:outputPanel>
+                        <apex:outputPanel rendered="{!NOT(ISBLANK(item.Notes__c))}">
+                            <br/><span class="preserve-breaks">Notes:&#160;<apex:outputText value="{!item.Notes__c}"/></span>
+                        </apex:outputPanel>
+                    </div>
+                </td>
+                <td class="right">
+                    <apex:outputText value="${0, number, #,##0.00}">
+                        <apex:param value="{!item.UnitPrice}"/>
+                    </apex:outputText>
+                </td>
+                <td class="center">{!FLOOR(item.Quantity)}</td>
+                <td class="right">
+                    <apex:outputText value="${0, number, #,##0.00}">
+                        <apex:param value="{!item.TotalPrice}"/>
+                    </apex:outputText>
+                </td>
+            </tr>
+        </apex:repeat>
+    </tbody>
+</table>
+
+<!-- Totals -->
+<table class="totals-table">
+    <tr>
+        <td class="totals-label">Subtotal:</td>
+        <td class="totals-value">{!formattedSubtotal}</td>
+    </tr>
+    <tr>
+        <td class="totals-label">Shipping &amp; Handling:</td>
+        <td class="totals-value">{!formattedShipping}</td>
+    </tr>
+    <tr>
+        <td class="totals-label">Tax:</td>
+        <td class="totals-value">{!formattedTax}</td>
+    </tr>
+    <tr class="grand-total">
+        <td class="totals-label">Grand Total:</td>
+        <td class="totals-value">{!formattedGrandTotal}</td>
+    </tr>
+</table>
+
+<!-- Signature (flows on same page if room, otherwise naturally wraps) -->
+<div class="signature-section">
+    <div class="signature-line">Client Signature {!quote.Account.Name}</div>
+</div>
+
+<!-- ════════ TERMS AND CONDITIONS (Part 1) ════════ -->
+<div class="page-break terms">
+    <table class="header" cellpadding="0" cellspacing="0">
+        <tr>
+            <td class="header-balance"></td>
+            <td class="header-logo-cell">
+                <apex:image url="{!URLFOR($Resource.RalphPucciLogo)}" styleClass="header-logo"/>
+            </td>
+            <td class="header-right">
+                <div class="quote-number">{!quote.Name}</div>
+                <div class="doc-type">{!documentTitle}</div>
+            </td>
+        </tr>
+    </table>
+
+    <h3>ORDER SUBJECT TO ACCEPTANCE</h3>
+    <p>All orders are subject to acceptance by RALPH PUCCI INTERNATIONAL ("RPI" OR "Seller"), at RPI's designated location for acceptance of orders.</p>
+
+    <h3>PRICES AND TERMS</h3>
+    <p>Quotes are valid for 30 days. All product prices are exclusive of tax, freight and other charges. A minimum deposit of fifty percent (50%) of the purchase price is required to initiate order fulfillment. Orders must be paid in full, including shipping, handling, crating and packing, storage, taxes and service charges, prior to shipping.</p>
+
+    <h3>STORAGE FEES</h3>
+    <p>Additional storage fees of $200.00 per week will be charged to store merchandise if not picked up within fifteen (15) calendar days from the date of order completion.</p>
+
+    <h3>CANCELLATION OF ORDERS</h3>
+    <p>All goods are custom made to order specifications. All orders are final after forty-eight (48) hours. Buyer may not cancel orders after forty-eight (48) hours. Buyer may modify orders only with express written approval from RPI. Under no circumstances may orders be modified after production has begun.</p>
+
+    <h3>RETURNS</h3>
+    <p>RPI does not offer returns, exchanges or credit once an order has been finalized.</p>
+
+    <h3>FORCE MAJEURE</h3>
+    <p>Due to the custom nature of the manufacturing process, all quoted completion and delivery dates are estimates only. Manufacturer and RPI shall not be liable for delays in completion or shipment or default in delivery for any reason of force majeure or for any cause beyond RPI's reasonable control including, but not limited to, (a) government action, war, riots, civil commotion, embargoes or martial laws, (b) Manufacturer's inability to obtain necessary materials from its usual sources of supply, (c) shortage of labor, raw material, production or transportation facilities or other delays in transit, (d) labor difficulty involving employees of Manufacturer or others, (e) fire, flood, or other Act of God, or (f) other contingencies of manufacture or shipment. In the event of any delay in Manufacturer's performance due in whole or in part to any cause beyond Manufacturer's reasonable control, Manufacturer shall have such additional time for performance as may be reasonably necessary under the circumstances. Acceptance by Buyer of any goods shall constitute a waiver by Buyer of any claim for damages on account of any delay in delivery of such goods.</p>
+
+    <h3>TAXES</h3>
+    <p>Customers are responsible for all sales tax, common duties and related taxes that apply to their order. To obtain tax exemption, for resale purposes, a resale certificate must be provided at time of order.</p>
+
+    <h3>TITLE/RISK OF LOSS</h3>
+    <p>Delivery of goods to carrier shall be deemed delivery to Buyer, and thereupon title to such goods, and risk of loss or damage, shall be Buyer's. Buyer must check all contents in the presence of the carrier. Any claim by Buyer against RPI or carrier for shortage or damage occurring prior to such delivery must be made in writing within forty-eight (48) hours after receipt of shipment and accompanied by original transportation bill signed by the carrier noting that the carrier received the goods from RPI in the conditions claimed.</p>
+
+    <h3>METHOD OF SHIPMENT</h3>
+    <p>Unless RPI is otherwise notified by Buyer's written instructions, freight arrangements shall be made by RPI on Buyer's behalf. Any shipments returned to RPI as a result of Buyer's unexcused delay or failure to accept delivery will require Buyer to pay all additional costs incurred by RPI including storage fees. If the customer chooses to manage their own freight and delivery, RPI must be notified of the specific details of the movement such as the desired date of pickup. The fee to move the product from a manufacturer to a terminal for "customer's own" pick-up will be added to the balance due. All shipments are moved through a Bill of Lading (BOL) or if applicable carrier's automated delivery system. The location of the pick-up by the client or the client's agent may trigger sales tax responsibility at that location.</p>
+</div>
+
+<!-- ════════ TERMS AND CONDITIONS (Part 2) ════════ -->
+<div class="page-break terms">
+    <table class="header" cellpadding="0" cellspacing="0">
+        <tr>
+            <td class="header-balance"></td>
+            <td class="header-logo-cell">
+                <apex:image url="{!URLFOR($Resource.RalphPucciLogo)}" styleClass="header-logo"/>
+            </td>
+            <td class="header-right">
+                <div class="quote-number">{!quote.Name}</div>
+                <div class="doc-type">{!documentTitle}</div>
+            </td>
+        </tr>
+    </table>
+
+    <h3>WARRANTY AND DISCLAIMER</h3>
+    <p>Except as specified herein, RPI warrants that any goods sold hereunder will be free from defects in workmanship and materials for one (1) year. This warranty does not apply to damage or breakage resulting from misuse, accidents, dramatic temperature variation, abuse, neglect, mishandling or wear and tear resulting from normal use. RPI advises the purchaser converse with the Sales Team regarding handing and care of the item(s) purchased. Defective products will be replaced within the normal production time period required to reorder and manufacture the same product. Furniture: Many wood and metal finishes are applied by hand and may vary in color, tone and character. While RPI will make every effort to match a finish, no guarantee can be made of an exact match. RPI does not guarantee finishes against fading, oxidizing or any discoloration. Variations in color and veining are inherent in stone and wood and considered to be part of the aesthetic. Furniture and lighting is handmade, and therefore is subject to some variation. Textiles: RPI does not guarantee fabrics, dyed or natural, from fading. The suitability of a fabric or leather for any use is entirely at the discretion of the purchaser.</p>
+
+    <h3>LIMITATION OF REMEDIES</h3>
+    <p>RPI shall not be liable for incidental or consequential losses, damages, or expenses, directly or indirectly arising from the sale, handling or use of the goods, or from any other cause with respect to the goods or this agreement, whether such claim is based on breach of contract, breach of warranty, strict liability in tort, negligence or any other legal theory. RPI's total liability hereunder in any case is expressly limited to repair or replace (in the form originally ordered), at RPI's election, the goods not complying with this agreement, or to the repayment of, or crediting buyer with, an amount equal to the purchase price of such affected goods. The remedy provided for above is buyer's sole remedy for any failure of RPI to comply with its obligations regarding the workmanship of its products. RPI's total liability to buyer shall not exceed the price of the product or part on which such liability is based.</p>
+    <p>Any claim by buyer with reference to the goods sold hereunder for any cause shall be deemed waived by buyer unless submitted to RPI in writing within forty-eight (48) hours from the date buyer discovered, or should have discovered, any claimed breach.</p>
+
+    <h3>EXCLUSIONS</h3>
+    <p>RPI's furniture and lighting is handmade, and therefore is subject to slight variations. All of RPI's images, weights, dimensions, descriptions and illustrations contained in RPI's website, catalogues, prices lists or advertisements are close approximations. They shall not form part of this agreement.</p>
+    <p>By signing and accepting above, you are acknowledging that you have read and agree to the specific terms outlined in this document and wish to proceed with the implementation of the aforementioned products and services.</p>
+</div>
+
+</body>
+</html>
+</apex:page>

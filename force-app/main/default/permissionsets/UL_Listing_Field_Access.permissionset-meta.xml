@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Read + Edit access to the UL-Listing-related custom fields: QuoteLineItem.UL_For_QLI__c and Product2.Is_UL_Listing__c. Assign to sales profiles and sys admins so they can fill in the UL parent-piece link and the UL structural tag.</description>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>Product2.Is_UL_Listing__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>QuoteLineItem.UL_For_Product__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>UL Listing Field Access</label>
+</PermissionSet>

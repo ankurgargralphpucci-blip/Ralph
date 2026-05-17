@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Auto_Description_Award__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(
+  ISPICKVAL(Award_Type__c, &quot;100K Club&quot;),
+  &quot;Awarded for achieving a sale of a single piece over $100,000 — special recognition for a sale of an expensive artwork.&quot;,
+  
+  IF(
+    ISPICKVAL(Award_Type__c, &quot;500K Club&quot;),
+    &quot;Awarded for an extraordinary sales achievement exceeding $500,000 on a single sale — a mark of significant moment as a salesperson.&quot;,
+    
+    IF(
+      ISPICKVAL(Award_Type__c, &quot;Ralphie Award&quot;),
+      &quot;A quarterly award presented for achieving a quarterly company goal from a sales competition. A major achievement at Ralph Pucci.&quot;,
+      
+      IF(
+        ISPICKVAL(Award_Type__c, &quot;Lifetime Legend Award&quot;),
+        &quot;Honoring a lifetime of extraordinary contribution, achievement, and dedication to the Ralph Pucci legacy. The highest award at Ralph Pucci.&quot;,
+        
+        IF(
+          ISPICKVAL(Award_Type__c, &quot;5 Year Club&quot;),
+          &quot;Recognizing five years of dedication and excellence as part of the Ralph Pucci team.&quot;,
+          
+          IF(
+            ISPICKVAL(Award_Type__c, &quot;10 Year Club&quot;),
+            &quot;Celebrating a decade of commitment and contribution to Ralph Pucci.&quot;,
+            
+            IF(
+              ISPICKVAL(Award_Type__c, &quot;15 Year Club&quot;),
+              &quot;Honoring fifteen years of exceptional service and loyalty to the Ralph Pucci vision.&quot;,
+              
+              IF(
+                ISPICKVAL(Award_Type__c, &quot;20 Year Club&quot;),
+                &quot;Recognizing two decades of leadership and excellence in advancing the Ralph Pucci legacy. This is a MAJOR honor and we cannot be more proud to have worked with you over the last 20 years.&quot;,
+                
+                &quot;Recognition for exceptional contribution.&quot;
+              )
+            )
+          )
+        )
+      )
+    )
+  )
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Auto Description Award</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

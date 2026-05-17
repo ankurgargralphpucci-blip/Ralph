@@ -1,0 +1,565 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>Abigail Ozora Simpson</fullName>
+        <default>false</default>
+        <label>Abigail Ozora Simpson</label>
+    </customValue>
+    <customValue>
+        <fullName>Alice Gavalet</fullName>
+        <default>false</default>
+        <label>Alice Gavalet</label>
+    </customValue>
+    <customValue>
+        <fullName>Amy Dov</fullName>
+        <default>false</default>
+        <label>Amy Dov</label>
+    </customValue>
+    <customValue>
+        <fullName>Andrew Kennedy</fullName>
+        <default>false</default>
+        <label>Andrew Kennedy</label>
+    </customValue>
+    <customValue>
+        <fullName>Antoine Bootz</fullName>
+        <default>false</default>
+        <label>Antoine Bootz</label>
+    </customValue>
+    <customValue>
+        <fullName>August Lehrecke</fullName>
+        <default>false</default>
+        <label>August Lehrecke</label>
+    </customValue>
+    <customValue>
+        <fullName>Chris Lehrecke</fullName>
+        <default>false</default>
+        <label>Chris Lehrecke</label>
+    </customValue>
+    <customValue>
+        <fullName>Chris Lehrecke / Gabriella Kiss</fullName>
+        <default>false</default>
+        <label>Chris Lehrecke / Gabriella Kiss</label>
+    </customValue>
+    <customValue>
+        <fullName>Christopher Makos</fullName>
+        <default>false</default>
+        <label>Christopher Makos</label>
+    </customValue>
+    <customValue>
+        <fullName>Claudia Alvarez</fullName>
+        <default>false</default>
+        <label>Claudia Alvarez</label>
+    </customValue>
+    <customValue>
+        <fullName>Custom</fullName>
+        <default>false</default>
+        <label>Custom</label>
+    </customValue>
+    <customValue>
+        <fullName>Dana Barnes</fullName>
+        <default>false</default>
+        <label>Dana Barnes</label>
+    </customValue>
+    <customValue>
+        <fullName>David Storey</fullName>
+        <default>false</default>
+        <label>David Storey</label>
+    </customValue>
+    <customValue>
+        <fullName>David Weeks</fullName>
+        <default>false</default>
+        <label>David Weeks</label>
+    </customValue>
+    <customValue>
+        <fullName>Diego Uchitel</fullName>
+        <default>false</default>
+        <label>Diego Uchitel</label>
+    </customValue>
+    <customValue>
+        <fullName>Ecart International</fullName>
+        <default>false</default>
+        <label>Ecart International</label>
+    </customValue>
+    <customValue>
+        <fullName>Elizabeth Garouste</fullName>
+        <default>false</default>
+        <label>Elizabeth Garouste</label>
+    </customValue>
+    <customValue>
+        <fullName>Eric Schmitt</fullName>
+        <default>false</default>
+        <label>Eric Schmitt</label>
+    </customValue>
+    <customValue>
+        <fullName>Fabio Maria Micucci</fullName>
+        <default>false</default>
+        <label>Fabio Maria Micucci</label>
+    </customValue>
+    <customValue>
+        <fullName>Frank Stewart</fullName>
+        <default>false</default>
+        <label>Frank Stewart</label>
+    </customValue>
+    <customValue>
+        <fullName>Fran Taubman</fullName>
+        <default>false</default>
+        <label>Fran Taubman</label>
+    </customValue>
+    <customValue>
+        <fullName>Gail Leboff</fullName>
+        <default>false</default>
+        <label>Gail Leboff</label>
+    </customValue>
+    <customValue>
+        <fullName>Guggi</fullName>
+        <default>false</default>
+        <label>Guggi</label>
+    </customValue>
+    <customValue>
+        <fullName>Ilkka Suppanen</fullName>
+        <default>false</default>
+        <label>Ilkka Suppanen</label>
+    </customValue>
+    <customValue>
+        <fullName>India Mahdavi</fullName>
+        <default>false</default>
+        <label>India Mahdavi</label>
+    </customValue>
+    <customValue>
+        <fullName>Isabella Ginanneschi</fullName>
+        <default>false</default>
+        <label>Isabella Ginanneschi</label>
+    </customValue>
+    <customValue>
+        <fullName>Jeff Quinn</fullName>
+        <default>false</default>
+        <label>Jeff Quinn</label>
+    </customValue>
+    <customValue>
+        <fullName>Jens Risom</fullName>
+        <default>false</default>
+        <label>Jens Risom</label>
+    </customValue>
+    <customValue>
+        <fullName>Jerome Abel Seguin</fullName>
+        <default>false</default>
+        <label>Jerome Abel Seguin</label>
+    </customValue>
+    <customValue>
+        <fullName>Jim Zivic</fullName>
+        <default>false</default>
+        <label>Jim Zivic</label>
+    </customValue>
+    <customValue>
+        <fullName>John Koga</fullName>
+        <default>false</default>
+        <label>John Koga</label>
+    </customValue>
+    <customValue>
+        <fullName>John Wigmore</fullName>
+        <default>false</default>
+        <label>John Wigmore</label>
+    </customValue>
+    <customValue>
+        <fullName>Josef Astor</fullName>
+        <default>false</default>
+        <label>Josef Astor</label>
+    </customValue>
+    <customValue>
+        <fullName>Juan Pablo Castro</fullName>
+        <default>false</default>
+        <label>Juan Pablo Castro</label>
+    </customValue>
+    <customValue>
+        <fullName>Julia Kunin</fullName>
+        <default>false</default>
+        <label>Julia Kunin</label>
+    </customValue>
+    <customValue>
+        <fullName>Kevin Walz</fullName>
+        <default>false</default>
+        <label>Kevin Walz</label>
+    </customValue>
+    <customValue>
+        <fullName>Laurent Elie Badessi</fullName>
+        <default>false</default>
+        <label>Laurent Elie Badessi</label>
+    </customValue>
+    <customValue>
+        <fullName>Lee Mindel</fullName>
+        <default>false</default>
+        <label>Lee Mindel</label>
+    </customValue>
+    <customValue>
+        <fullName>Lianne Gold</fullName>
+        <default>false</default>
+        <label>Lianne Gold</label>
+    </customValue>
+    <customValue>
+        <fullName>Louis Cane</fullName>
+        <default>false</default>
+        <label>Louis Cane</label>
+    </customValue>
+    <customValue>
+        <fullName>Manuel Geerinck</fullName>
+        <default>false</default>
+        <label>Manuel Geerinck</label>
+    </customValue>
+    <customValue>
+        <fullName>Marjorie Salvaterra</fullName>
+        <default>false</default>
+        <label>Marjorie Salvaterra</label>
+    </customValue>
+    <customValue>
+        <fullName>Nicholas Grassi</fullName>
+        <default>false</default>
+        <label>Nicholas Grassi</label>
+    </customValue>
+    <customValue>
+        <fullName>Nina Seirafi</fullName>
+        <default>false</default>
+        <label>Nina Seirafi</label>
+    </customValue>
+    <customValue>
+        <fullName>Other</fullName>
+        <default>false</default>
+        <label>Other</label>
+    </customValue>
+    <customValue>
+        <fullName>Patrick Naggar</fullName>
+        <default>false</default>
+        <label>Patrick Naggar</label>
+    </customValue>
+    <customValue>
+        <fullName>Paul Mathieu</fullName>
+        <default>false</default>
+        <label>Paul Mathieu</label>
+    </customValue>
+    <customValue>
+        <fullName>Paul McCobb</fullName>
+        <default>false</default>
+        <label>Paul McCobb</label>
+    </customValue>
+    <customValue>
+        <fullName>Paul Solberg</fullName>
+        <default>false</default>
+        <label>Paul Solberg</label>
+    </customValue>
+    <customValue>
+        <fullName>Peter Astrom</fullName>
+        <default>false</default>
+        <label>Peter Astrom</label>
+    </customValue>
+    <customValue>
+        <fullName>Philippe Anthonioz</fullName>
+        <default>false</default>
+        <label>Philippe Anthonioz</label>
+    </customValue>
+    <customValue>
+        <fullName>Philippe Hiquily</fullName>
+        <default>false</default>
+        <label>Philippe Hiquily</label>
+    </customValue>
+    <customValue>
+        <fullName>Pierre Paulin</fullName>
+        <default>false</default>
+        <label>Pierre Paulin</label>
+    </customValue>
+    <customValue>
+        <fullName>Ralph Pucci Collection</fullName>
+        <default>false</default>
+        <label>Ralph Pucci Collection</label>
+    </customValue>
+    <customValue>
+        <fullName>Rebecca Moses</fullName>
+        <default>false</default>
+        <label>Rebecca Moses</label>
+    </customValue>
+    <customValue>
+        <fullName>Richard Meier Light</fullName>
+        <default>false</default>
+        <label>Richard Meier Light</label>
+    </customValue>
+    <customValue>
+        <fullName>Robert Bristow / Pilar Proffitt</fullName>
+        <default>false</default>
+        <label>Robert Bristow / Pilar Proffitt</label>
+    </customValue>
+    <customValue>
+        <fullName>Ruben Toledo</fullName>
+        <default>false</default>
+        <label>Ruben Toledo</label>
+    </customValue>
+    <customValue>
+        <fullName>Sebastien Leon</fullName>
+        <default>false</default>
+        <label>Sébastien Léon</label>
+    </customValue>
+    <customValue>
+        <fullName>Stefan Bishop</fullName>
+        <default>false</default>
+        <label>Stefan Bishop</label>
+    </customValue>
+    <customValue>
+        <fullName>Sven Herrmann-Padditz</fullName>
+        <default>false</default>
+        <label>Sven Herrmann-Padditz</label>
+    </customValue>
+    <customValue>
+        <fullName>Ted Abramczyk</fullName>
+        <default>false</default>
+        <label>Ted Abramczyk</label>
+    </customValue>
+    <customValue>
+        <fullName>Vicente Wolf</fullName>
+        <default>false</default>
+        <label>Vicente Wolf</label>
+    </customValue>
+    <customValue>
+        <fullName>Vladimir Kagan</fullName>
+        <default>false</default>
+        <label>Vladimir Kagan</label>
+    </customValue>
+    <customValue>
+        <fullName>Xavier Lust</fullName>
+        <default>false</default>
+        <label>Xavier Lust</label>
+    </customValue>
+    <customValue>
+        <fullName>Andrée Putman</fullName>
+        <default>false</default>
+        <label>Andrée Putman</label>
+    </customValue>
+    <customValue>
+        <fullName>Herve Van der Straeten</fullName>
+        <default>false</default>
+        <label>Hervé Van der Straeten</label>
+    </customValue>
+    <customValue>
+        <fullName>Hervé Van der Straeten</fullName>
+        <default>false</default>
+        <label>Hervé Van der Straeten</label>
+    </customValue>
+    <customValue>
+        <fullName>Alexandre Logé</fullName>
+        <default>false</default>
+        <label>Alexandre Logé</label>
+    </customValue>
+    <customValue>
+        <fullName>Olivier Gagnère</fullName>
+        <default>false</default>
+        <label>Olivier Gagnère</label>
+    </customValue>
+    <customValue>
+        <fullName>Andree Putman</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Andrée Putman</label>
+    </customValue>
+    <customValue>
+        <fullName>Maarten De Ceulaer</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Maarten De Ceulaer</label>
+    </customValue>
+    <customValue>
+        <fullName>Aurelie Hoegy</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Aurelie Hoegy</label>
+    </customValue>
+    <customValue>
+        <fullName>Alexandre Loge</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Alexandre Logé</label>
+    </customValue>
+    <customValue>
+        <fullName>Ruben Toledo for Ralph Pucci</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Ruben Toledo for Ralph Pucci</label>
+    </customValue>
+    <customValue>
+        <fullName>Robert Bristow and Pilar Proffitt</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Robert Bristow and Pilar Proffitt</label>
+    </customValue>
+    <customValue>
+        <fullName>Michael Anastassiades</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Michael Anastassiades</label>
+    </customValue>
+    <customValue>
+        <fullName>Chris Lehrecke/ Gabriella Kiss</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Chris Lehrecke/ Gabriella Kiss</label>
+    </customValue>
+    <customValue>
+        <fullName>Fabio Micucci</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Fabio Micucci</label>
+    </customValue>
+    <customValue>
+        <fullName>Spider</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Spider</label>
+    </customValue>
+    <customValue>
+        <fullName>Gabriella Kiss</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Gabriella Kiss</label>
+    </customValue>
+    <customValue>
+        <fullName>Alexander Loge</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Alexander Loge</label>
+    </customValue>
+    <customValue>
+        <fullName>Fong Min Liao</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Fong Min Liao</label>
+    </customValue>
+    <customValue>
+        <fullName>Spencer Fung</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Spencer Fung</label>
+    </customValue>
+    <customValue>
+        <fullName>Donald Traver</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Donald Traver</label>
+    </customValue>
+    <customValue>
+        <fullName>Terry Tynan</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Terry Tynan</label>
+    </customValue>
+    <customValue>
+        <fullName>Ted Abramzcyk</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Ted Abramzcyk</label>
+    </customValue>
+    <customValue>
+        <fullName>Richard Meier</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Richard Meier</label>
+    </customValue>
+    <customValue>
+        <fullName>Abigail Simpson</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Abigail Simpson</label>
+    </customValue>
+    <customValue>
+        <fullName>Ralph Pucci (Fabric)</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Ralph Pucci (Fabric)</label>
+    </customValue>
+    <customValue>
+        <fullName>Ralph Pucci</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Ralph Pucci</label>
+    </customValue>
+    <customValue>
+        <fullName>Poesis</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Poesis</label>
+    </customValue>
+    <customValue>
+        <fullName>Olivier Gagnere</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Olivier Gagnère</label>
+    </customValue>
+    <customValue>
+        <fullName>Micucci</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Micucci</label>
+    </customValue>
+    <customValue>
+        <fullName>Michael Anstassiades</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Michael Anstassiades</label>
+    </customValue>
+    <customValue>
+        <fullName>Matthew Rolston</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Matthew Rolston</label>
+    </customValue>
+    <customValue>
+        <fullName>Jonathan Kline</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Jonathan Kline</label>
+    </customValue>
+    <customValue>
+        <fullName>Johnny Poux</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Johnny Poux</label>
+    </customValue>
+    <customValue>
+        <fullName>James HD Brown</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>James HD Brown</label>
+    </customValue>
+    <customValue>
+        <fullName>ECART</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>ECART</label>
+    </customValue>
+    <customValue>
+        <fullName>Deborah Turbeville</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Deborah Turbeville</label>
+    </customValue>
+    <customValue>
+        <fullName>Chris Makos</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Chris Makos</label>
+    </customValue>
+    <customValue>
+        <fullName>Chris Lehrecke &amp; Gabriella Kiss</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Chris Lehrecke &amp; Gabriella Kiss</label>
+    </customValue>
+    <customValue>
+        <fullName>Barbara Lajoie</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Barbara Lajoie</label>
+    </customValue>
+    <customValue>
+        <fullName>Sébastien Léon</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Sebastien Leon</label>
+    </customValue>
+    <masterLabel>Interior Designers Values</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

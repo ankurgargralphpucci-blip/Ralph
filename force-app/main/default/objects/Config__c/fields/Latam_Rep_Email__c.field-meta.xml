@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Latam_Rep_Email__c</fullName>
+    <description>Email address of the salesperson who receives Latin American lead assignments. Used by the lead auto-routing system.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Email of the Latin America regional salesperson for lead routing</inlineHelpText>
+    <label>Latam Rep Email</label>
+    <length>255</length>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

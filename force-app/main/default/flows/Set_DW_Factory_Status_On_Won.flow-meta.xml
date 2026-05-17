@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>61.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <description>Stamp DW Factory Status with the initial stage so the Opportunity reflects what the David Weeks production sheet displays.</description>
+        <name>Set_Order_Acknowledged</name>
+        <label>Set Order Acknowledged</label>
+        <locationX>176</locationX>
+        <locationY>287</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.DW_Factory_Status__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Order Acknowledged</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <description>Before-save flow on Opportunity. When the Opp becomes Closed/ Won (Deposit Received), has at least one David Weeks line item (Has_DW_Piece__c = TRUE), and DW Factory Status is still blank, auto-stamp it to &quot;Order Acknowledged&quot;. Production team advances stages from there via the David Weeks Studio production sheet.</description>
+    <environments>Default</environments>
+    <interviewLabel>Set DW Factory Status On Won {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Set DW Factory Status On Won</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Set_Order_Acknowledged</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>StageName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Closed/ Won (Deposit Received)</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Has_DW_Piece__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>DW_Factory_Status__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <object>Opportunity</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Draft</status>
+</Flow>

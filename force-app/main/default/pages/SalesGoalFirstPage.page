@@ -1,0 +1,84 @@
+<apex:page controller="SalesGoalFirstPageController" action="{!init}" 
+           docType="html-5.0" sidebar="false" standardstylesheets="false">
+    <apex:slds />
+    <body class="slds-scope">
+        <apex:form >
+            <apex:pageMessages />
+            <br/>
+            <article class="slds-card">
+                <div class="slds-card__header slds-grid">
+                    <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                        <div class="slds-media__figure">
+                            <span
+                                  class="slds-icon_container slds-icon-custom-custom73"
+                                  title="Description of icon when needed">
+                                <svg class="slds-icon" aria-hidden="true">
+                                    <use
+                                         xmlns:xlink="http://www.w3.org/1999/xlink"
+                                         xlink:href="{!URLFOR ($Asset.slds,
+                                                     '/assets/icons/custom-sprite/svg/symbols.svg#custom73')}">
+                                    </use>
+                                </svg>
+                            </span>
+                        </div>
+                        <div class="slds-media__body">
+                            <h2>
+                                <a
+                                   href="javascript:void(0);"
+                                   class="slds-card__header-link slds-truncate"
+                                   title="">
+                                    <span class="slds-text-heading_small">
+                                        Update Sales Goal
+                                    </span>
+                                </a>
+                            </h2>
+                        </div>
+                    </header>
+                    <div class="slds-no-flex">
+                        <apex:outputLink styleClass="slds-button slds-button_neutral"
+                                         value="/">
+                            Cancel
+                        </apex:outputLink>
+                    </div>
+                </div>
+            </article>
+            
+            <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+                <thead>
+                    <tr class="slds-line-height_reset">
+                        <th scope="col">
+                            <div>Action</div>
+                        </th>
+                        <th scope="col">
+                            <div>User Name</div>
+                        </th>
+                        <th scope="col">
+                            <div>Email</div>
+                        </th>
+                        <th scope="col">
+                            <div>Profile</div>
+                        </th>
+                    </tr>
+                </thead>
+                <apex:repeat value="{!users}" var="usr">
+                    <tbody>
+                        <tr class="slds-hint-parent">
+                            <td scope="row">
+                                <apex:outputLink value="/apex/SalesGoalSecondPage?userId={!usr.Id}">Update Goal</apex:outputLink>
+                            </td>
+                            <td scope="row">
+                                {!usr.FirstName} {!usr.LastName}
+                            </td>
+                            <td >
+                                <div>{!usr.Email}</div>
+                            </td>
+                            <td >
+                                <div>{!usr.Profile.Name}</div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </apex:repeat>
+            </table>
+        </apex:form>
+    </body>
+</apex:page>
